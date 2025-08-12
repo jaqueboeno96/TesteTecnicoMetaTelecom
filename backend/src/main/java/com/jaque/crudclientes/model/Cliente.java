@@ -4,9 +4,9 @@ import jakarta.persistence.*;
 
 @Entity
 public class Cliente {
+    
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-
     private Long id;
 
     private String nome;
@@ -14,8 +14,6 @@ public class Cliente {
     private String email;
     private String telefone;
     private String tipoServico;
-
-    //Getters e Setters
 
     public Long getId(){
         return id;

@@ -1,1 +1,121 @@
-/* You can add global styles to this file, and also import other style files */
+/* Variáveis de cor personalizadas */
+$primary: #4361ee;  // Azul moderno
+$secondary: #3f37c9; // Azul mais escuro
+$success: #4cc9f0;   // Azul claro
+$dark: #1a1a2e;      // Preto azulado
+$light: #f8f9fa;
+
+/* Importar Bootstrap com cores customizadas */
+@import 'bootstrap/scss/bootstrap';
+
+/* Estilos globais */
+body {
+  background-color: #f0f2f5;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1200px;
+}
+
+/* Cards modernos */
+.card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+  }
+
+  .card-header {
+    border-radius: 12px 12px 0 0 !important;
+    background: linear-gradient(135deg, $primary 0%, $secondary 100%);
+    color: white;
+    font-weight: 600;
+  }
+}
+
+/* Botões modernos */
+.btn {
+  border-radius: 8px;
+  font-weight: 500;
+  padding: 0.5rem 1.25rem;
+  transition: all 0.3s ease;
+  border: none;
+
+.btn-group .btn {
+  min-width: 80px;
+  margin: 0 3px;
+}
+
+  &-primary {
+    background: linear-gradient(to right, $primary, $secondary);
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba($primary, 0.3);
+    }
+  }
+
+  &-sm {
+    padding: 0.25rem 0.75rem;
+  }
+}
+
+/* Tabela moderna */
+.table {
+  thead th {
+    border-bottom: 2px solid $primary;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+    color: $dark;
+  }
+
+  tbody tr {
+    transition: background-color 0.2s ease;
+    &:hover {
+      background-color: rgba($primary, 0.05);
+    }
+  }
+}
+
+/* Formulário moderno */
+.form-control {
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  border: 1px solid #e0e0e0;
+  transition: all 0.3s ease;
+
+  &:focus {
+    border-color: $primary;
+    box-shadow: 0 0 0 0.25rem rgba($primary, 0.25);
+  }
+}
+
+/* Efeitos de hover para ações */
+.action-btn {
+  opacity: 1 !important; /* Força visibilidade permanente */
+  visibility: visible !important;
+  transition: none !important;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+tr {
+  animation: fadeIn 0.3s ease-out forwards;
+  opacity: 0;
+
+  @for $i from 1 through 20 {
+    &:nth-child(#{$i}) {
+      animation-delay: $i * 0.05s;
+    }
+  }
+}
